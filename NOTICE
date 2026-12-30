@@ -1,0 +1,6 @@
+This repository contains original Lean 4 code by Magicalliuning (Apache-2.0) formalizing
+Section 6 of Jesse D. Wei and Guo Wei, "Odd zeta values and the secant kernel, II: Euler–secant
+moment constants and the arithmetic of Gudermann pairs" (arXiv:2612.03572v1), together with the
+verbatim upstream signature `SchanuelStatement` matching `OAI.NumberTheory.Transcendence.schanuel`
+in `openai/math` commit `0a7d702ba75db81ba09de7600adeefcd637588c1` (independently verified at
+https://math.mit.edu/~drew/schanuel/).

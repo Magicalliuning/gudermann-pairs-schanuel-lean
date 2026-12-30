@@ -1,0 +1,35 @@
+version: 1
+project:
+  name: "Arithmetic Classification of Gudermann Pairs (arXiv:2612.03572v1) via Schanuel's Conjecture"
+  description: >-
+    Self-contained Lean 4 (v4.34.1, Mathlib d13f23b7) formalization of Proposition 6.17, Theorem 6.18,
+    and Example 6.19 of Jesse D. Wei and Guo Wei (arXiv:2612.03572v1): complete algebraicity
+    classification of Gudermann pairs x = gd(y), transcendence of mean-value points for algebraic
+    Euler–secant moment constants, and transcendence of gd(π) and gd(e), reduced to OpenAI's
+    MIT-verified Schanuel's Conjecture (openai/math@0a7d702b, ~drew/schanuel/).
+  license: Apache-2.0
+authors:
+  - name: "Magicalliuning"
+    github: "Magicalliuning"
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11J81"
+    - "11J85"
+sources:
+  - title: "Odd zeta values and the secant kernel, II: Euler–secant moment constants and the arithmetic of Gudermann pairs"
+    authors:
+      - name: "Jesse D. Wei"
+      - name: "Guo Wei"
+    identifier: "arXiv:2612.03572v1"
+    location: "Section 6 (Prop. 6.17, Thm. 6.18, Ex. 6.19)"
+    relationship: formalizes
+related_formalizations:
+  - name: "openai/math (Schanuel)"
+    url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean"
+    relationship: builds-on
+automation:
+  methods:
+    - ai-assisted
+  notes: "Lean 4.34.1 proof verified with -DwarningAsError=true and #guard_msgs axiom check."
