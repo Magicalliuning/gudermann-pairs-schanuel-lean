@@ -1,8 +1,7 @@
 {
-  "name": "gudermann-pairs-schanuel-lean",
-  "toolchain": "leanprover/lean4:v4.34.1",
-  "target_module": "Audit",
-  "declarations": [
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
     "GudermannPairs.independent_pi_y_exp",
     "GudermannPairs.not_both_algebraic",
     "GudermannPairs.x_trans_of_scaled_alg",
@@ -13,9 +12,10 @@
     "GudermannPairs.gd_pi",
     "GudermannPairs.gd_e"
   ],
-  "allowed_axioms": [
+  "definition_names": [],
+  "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
+    "Quot.sound",
+    "Classical.choice"
   ]
 }

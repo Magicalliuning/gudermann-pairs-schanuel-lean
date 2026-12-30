@@ -1,35 +1,123 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
-  name: "Arithmetic Classification of Gudermann Pairs (arXiv:2612.03572v1) via Schanuel's Conjecture"
+  name: "Arithmetic Classification of Gudermann Pairs via Schanuel's Conjecture"
   description: >-
-    Self-contained Lean 4 (v4.34.1, Mathlib d13f23b7) formalization of Proposition 6.17, Theorem 6.18,
-    and Example 6.19 of Jesse D. Wei and Guo Wei (arXiv:2612.03572v1): complete algebraicity
-    classification of Gudermann pairs x = gd(y), transcendence of mean-value points for algebraic
-    Euler–secant moment constants, and transcendence of gd(π) and gd(e), reduced to OpenAI's
-    MIT-verified Schanuel's Conjecture (openai/math@0a7d702b, ~drew/schanuel/).
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Self-contained pure-Mathlib Lean 4 formalization of Proposition 6.17, Theorem 6.18, and Example 6.19 of Jesse D. Wei and Guo Wei (arXiv:2612.03572v1): complete algebraicity classification of Gudermann pairs x = gd(y), transcendence of mean-value points for algebraic Euler-secant moment constants, and transcendence of gd(π) and gd(e), reduced to Schanuel's Conjecture taken as an explicit Prop hypothesis.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11J81"
     - "11J85"
+
 sources:
-  - title: "Odd zeta values and the secant kernel, II: Euler–secant moment constants and the arithmetic of Gudermann pairs"
+  - title: "Odd zeta values and the secant kernel, II: Euler-secant moment constants and the arithmetic of Gudermann pairs"
     authors:
-      - name: "Jesse D. Wei"
-      - name: "Guo Wei"
-    identifier: "arXiv:2612.03572v1"
+      - "Jesse D. Wei"
+      - "Guo Wei"
+    id: "https://arxiv.org/abs/2612.03572"
+    type: "paper"
     location: "Section 6 (Prop. 6.17, Thm. 6.18, Ex. 6.19)"
-    relationship: formalizes
+    relationship: "formalizes"
+    note: "Formalizes the complete arithmetic classification of Gudermann pairs and transcendence of gd(π) and gd(e)."
+
 related_formalizations:
-  - name: "openai/math (Schanuel)"
-    url: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean"
-    relationship: builds-on
+  - id: "https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Transcendence/Schanuel.lean"
+    relationship: "builds-on"
+    note: "F382.Upstream.SchanuelStatement is verbatim OAI.NumberTheory.Transcendence.schanuel."
+
+status:
+  scope: >-
+    Proves all 9 theorems of Section 6 of arXiv:2612.03572v1 (algebraic independence of (π, y, e^y), classification of (x, y, scaledMoment), mean_point, scaled_iff, at_most_one, gd_pi, gd_e) conditionally on SchanuelStatement with zero sorry and zero custom axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "GudermannPairs.independent_pi_y_exp"
+      file: "GudermannPairs/Rank.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "GudermannPairs.classification"
+      file: "GudermannPairs/Classification.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "GudermannPairs.mean_point"
+      file: "GudermannPairs/Classification.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "GudermannPairs.gd_pi"
+      file: "GudermannPairs/Consequences.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "GudermannPairs.gd_e"
+      file: "GudermannPairs/ExpExample.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "Lean 4.34.1 proof verified with -DwarningAsError=true and #guard_msgs axiom check."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Human-directed specification and audit with AI-assisted Lean proof construction."
+
+fidelity:
+  divergences: >-
+    Takes SchanuelStatement as an explicit Prop hypothesis.
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    lake env printenv, Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator
+    with NanoDa and con-ron external kernels.
+
+alignment:
+  namespace: "GudermannPairs"
+  statements:
+    - source: "Wei-Wei (arXiv:2612.03572v1), Theorem 6.18"
+      lean: "GudermannPairs.classification"
+      module: "Challenge"
+      status: "proved"
+      note: "Complete 4-way algebraicity classification of Gudermann pairs."
+    - source: "Wei-Wei (arXiv:2612.03572v1), Example 6.19"
+      lean: "GudermannPairs.gd_pi"
+      module: "Challenge"
+      status: "proved"
+      note: "Transcendence of gd(π) under SchanuelStatement."
+
+acknowledgements: >-
+  Built on Mathlib4; upstream SchanuelStatement aligned with openai/math.
